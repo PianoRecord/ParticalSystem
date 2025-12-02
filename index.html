@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>3D_logo手势交互粒子系统</title>
+    <title>3D 手势交互粒子系统</title>
     
     <!-- 引入样式 -->
     <style>
@@ -251,17 +251,25 @@
             padding: 5px;
             cursor: pointer;
         }
+        /* 修复：强制颜色选择器为矩形，去除移动端默认圆角 */
         input[type="color"] {
             -webkit-appearance: none;
+            appearance: none; /* 标准属性 */
             border: none;
             width: 100%;
             height: 20px;
             padding: 0;
             background: none;
             cursor: pointer;
+            border-radius: 0; /* 关键：强制 0 圆角 */
         }
-        input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
-        input[type="color"]::-webkit-color-swatch { border: none; }
+        input[type="color"]::-webkit-color-swatch-wrapper { 
+            padding: 0; 
+        }
+        input[type="color"]::-webkit-color-swatch { 
+            border: none;
+            border-radius: 0; /* 内部色块也强制 0 圆角 */
+        }
 
         button.action-btn {
             width: 100%;
@@ -398,7 +406,7 @@
     <!-- UI 面板 -->
     <div id="ui-panel">
         <div class="panel-header">
-            <h1>Particle System <span id="fps-counter" style="opacity:0.4; margin-left:10px">v1.2.1</span></h1>
+            <h1>Particle System <span id="fps-counter" style="opacity:0.4; margin-left:10px">v1.2.2</span></h1>
             
             <div class="header-controls">
                 <!-- 2. 旋转锁定按钮 (动态图标) -->
